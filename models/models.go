@@ -24,3 +24,4 @@ type UserWithPosts struct {
 	User  User   `json:"user"`
 	Posts []Post `json:"posts"`
 }
+

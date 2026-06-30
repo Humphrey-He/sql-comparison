@@ -44,18 +44,19 @@ func (s *SQLXImpl) InitSchema() error {
 	return err
 }
 
-// CreateUser 创建用户
 func (s *SQLXImpl) CreateUser(user *models.User) error {
-	result, err := s.db.Exec(`INSERT INTO users (name, email) VALUES (?, ?)`, user.Name, user.Email)
+	res, err := s.db.Exec(`INSERT INTO users (name, email) VALUES (?, ?)`, user.Name, user.Email)
 	if err != nil {
 		return err
 	}
-	id, err := result.LastInsertId()
+
+	id, err := res.LastInsertId()
 	if err != nil {
 		return err
 	}
+
 	user.ID = id
-	return s.db.Get(user, "SELECT * FROM users WHERE id = ?", id)
+	return s.db.Get(user, "SELECT * FROM users WHERE id=?", id)
 }
 
 // GetUser 查询用户
